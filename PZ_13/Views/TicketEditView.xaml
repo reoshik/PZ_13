@@ -1,0 +1,21 @@
+<UserControl x:Class="PZ_13.Views.TicketEditView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel MaxWidth="460" HorizontalAlignment="Stretch">
+        <TextBlock Text="{Binding Title}" FontSize="24" FontWeight="SemiBold" Margin="0,0,0,18" />
+        <Label Content="_Тема" Target="{Binding ElementName=SubjectInput}" Padding="0,0,0,3" />
+        <TextBox x:Name="SubjectInput" Text="{Binding Subject, UpdateSourceTrigger=PropertyChanged}"
+                 Padding="5" Margin="0,0,0,12" />
+        <Label Content="_Отдел" Target="{Binding ElementName=DepartmentInput}" Padding="0,0,0,3" />
+        <TextBox x:Name="DepartmentInput" Text="{Binding Department, UpdateSourceTrigger=PropertyChanged}"
+                 Padding="5" Margin="0,0,0,12" />
+        <Label Content="_Критичность" Target="{Binding ElementName=PriorityInput}" Padding="0,0,0,3" />
+        <ComboBox x:Name="PriorityInput" ItemsSource="{Binding Priorities}" SelectedItem="{Binding Priority}"
+                  Padding="5" Margin="0,0,0,12" />
+        <CheckBox Content="Решена" IsChecked="{Binding IsResolved}" Margin="0,0,0,18" />
+        <StackPanel Orientation="Horizontal">
+            <Button Content="Сохранить" Command="{Binding SaveCommand}" IsDefault="True" />
+            <Button Content="{Binding CancelText}" Command="{Binding BackCommand}" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

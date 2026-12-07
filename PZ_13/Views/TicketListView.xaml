@@ -1,0 +1,29 @@
+<UserControl x:Class="PZ_13.Views.TicketListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Заявки" FontSize="24" FontWeight="SemiBold" />
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,16">
+                <TextBlock Text="{Binding OpenCount, StringFormat='Открыто: {0}'}" Margin="0,0,24,0" />
+                <TextBlock Text="{Binding ResolvedPercent, StringFormat='Решено: {0:0.##}%'}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                <Button Content="Добавить" Command="{Binding AddCommand}" />
+                <Button Content="Редактировать" Command="{Binding EditCommand}" />
+                <Button Content="Удалить" Command="{Binding DeleteCommand}" />
+            </StackPanel>
+        </StackPanel>
+        <DataGrid ItemsSource="{Binding Tickets}" SelectedItem="{Binding SelectedTicket}"
+                  AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                  SelectionMode="Single" SelectionUnit="FullRow" HeadersVisibility="Column">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="55" />
+                <DataGridTextColumn Header="Тема" Binding="{Binding Subject}" Width="2*" />
+                <DataGridTextColumn Header="Отдел" Binding="{Binding Department}" Width="*" />
+                <DataGridTextColumn Header="Критичность" Binding="{Binding Priority}" Width="110" />
+                <DataGridCheckBoxColumn Header="Решена" Binding="{Binding IsResolved}" Width="80" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</UserControl>
