@@ -6,16 +6,17 @@ namespace PZ_13.ViewModels;
 public class TicketEditViewModel : ViewModelBase
 {
     private readonly int ticketId;
-    private readonly TicketStore store;
+    private readonly ITicketStore store;
     private readonly IDialogService dialogs;
     private string subject;
     private string department;
 
-    public TicketEditViewModel(Ticket? ticket, TicketStore store, IDialogService dialogs)
+    public TicketEditViewModel(Ticket? ticket, ITicketStore store, IDialogService dialogs)
     {
         this.store = store;
         this.dialogs = dialogs;
         ticketId = ticket?.Id ?? 0;
+        // Копируем значения в форму, чтобы отмена не меняла исходную заявку.
         subject = ticket?.Subject ?? "";
         department = ticket?.Department ?? "";
         Priority = ticket?.Priority ?? "Средняя";
@@ -80,6 +81,7 @@ public class TicketEditViewModel : ViewModelBase
             return;
         }
 
+        // Закрываем форму только после успешной записи.
         CloseRequested?.Invoke(true);
     }
 }

@@ -6,11 +6,11 @@ namespace PZ_13.ViewModels;
 
 public class TicketListViewModel : ViewModelBase
 {
-    private readonly TicketStore store;
+    private readonly ITicketStore store;
     private readonly IDialogService dialogs;
     private Ticket? selectedTicket;
 
-    public TicketListViewModel(TicketStore store, IDialogService dialogs, Action<Ticket?> openEditor)
+    public TicketListViewModel(ITicketStore store, IDialogService dialogs, Action<Ticket?> openEditor)
     {
         this.store = store;
         this.dialogs = dialogs;
@@ -41,6 +41,7 @@ public class TicketListViewModel : ViewModelBase
 
     public void Reload()
     {
+        // Сначала читаем данные, чтобы сохранить текущий список при ошибке запроса.
         var tickets = store.GetAll();
         SelectedTicket = null;
         Tickets.Clear();

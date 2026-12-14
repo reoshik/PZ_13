@@ -5,12 +5,12 @@ namespace PZ_13.ViewModels;
 
 public class MainViewModel : ViewModelBase
 {
-    private readonly TicketStore store;
+    private readonly ITicketStore store;
     private readonly IDialogService dialogs;
     private readonly TicketListViewModel list;
     private ViewModelBase currentViewModel;
 
-    public MainViewModel(TicketStore store, IDialogService dialogs)
+    public MainViewModel(ITicketStore store, IDialogService dialogs)
     {
         this.store = store;
         this.dialogs = dialogs;
@@ -36,6 +36,7 @@ public class MainViewModel : ViewModelBase
     private void OpenEditor(Ticket? ticket)
     {
         var editor = new TicketEditViewModel(ticket, store, dialogs);
+        // Добавление открывает диалог, а редактирование переключает экран.
         if (ticket == null)
         {
             if (dialogs.ShowCreateTicketDialog(editor))
